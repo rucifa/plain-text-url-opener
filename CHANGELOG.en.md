@@ -6,6 +6,18 @@ All notable release changes to Plain Text URL Opener are documented here.
 
 The Regression Fixture has its own version line and should not be changed merely to make a userscript release pass.
 
+## [1.0.13] - 2027-01-01
+
+### Fixed
+- Fix a bug on Mobile01 and similar webpages where the first of multiple plain-text URLs separated by HTML BR line breaks could fail to highlight, open on double-click, or select fully on Alt + double-click.
+- A normal rendered, in-flow BR is now a stopping boundary for bounded DOM split inspection, preventing accidental concatenation with the next line's URL. Hidden or out-of-flow BRs are not trusted boundaries, and incomplete cross-TextNode URLs remain fail closed.
+- No change to the URL parser, HTTP(S) safety validation, existing open modes or the Defanged URL Ctrl + Shift override rules; no background scanning, DOM rewriting or cross-TextNode reconstruction is introduced.
+
+### Validation
+- Regression Fixture **v1.5 / 182 cases / 187 interactions**: six new BR-boundary cases (nine interactions); all 176 existing cases and expected results are preserved.
+- Chromium 151 and Firefox 153: **187 / 187 PASS** each (native mouse interaction), plus security, open-mode, opener-isolation, DOM boundedness and performance tests.
+- 5,000 seeded parser differential inputs per browser: **zero differences** against v1.0.12.
+
 ## [1.0.12] - 2026-09-28
 
 ### Explicit Defanged URL override

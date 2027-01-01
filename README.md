@@ -10,7 +10,7 @@
 
 Plain Text URL Opener 是一個輕量的 **userscript（使用者腳本）**。安裝後，只要在網頁上的**純文字網址直接雙擊**，就能開啟網址；不會把整頁文字改寫成超連結，也不會在背景持續掃描整個頁面。
 
-> 🧪 **想先看看它怎麼運作？** [開啟公開測試頁 v1.4（176 個測試案例）](https://rucifa.github.io/plain-text-url-opener/?v=1.4)
+> 🧪 **想先看看它怎麼運作？** [開啟公開測試頁 v1.5（182 個測試案例）](https://rucifa.github.io/plain-text-url-opener/?v=1.5)
 
 ---
 
@@ -101,7 +101,7 @@ Plain Text URL Opener 解決的情境很單純：有些網頁、論壇、文件�
 - 常見標點與括號邊界
 - 部分缺少開頭 `h` 的 `ttp://` / `ttps://`
 - 安全化／去活化網址（例如 `hxxps://`）可辨識；普通雙擊維持封鎖，`Ctrl + Shift + 雙擊` 可明確解鎖後重新驗證
-- 同一段文字中存在多個網址
+- 同一段文字中存在多個網址；正常 HTML BR 換行分隔的完整網址各自辨識
 
 ### ⛔ 刻意不支援 / 保守處理
 
@@ -147,23 +147,23 @@ Plain Text URL Opener 專注於：
 
 ## 版本與驗證
 
-目前 Stable runtime：**Plain Text URL Opener v1.0.12**；最新 Regression Fixture：**v1.4**。
+目前 Stable runtime：**Plain Text URL Opener v1.0.13**；最新 Regression Fixture：**v1.5**。
 
 | 項目 | 狀態 |
 |---|---|
-| Stable version | **v1.0.12** |
-| Regression Fixture | **v1.4 / 176 cases** |
-| Chromium 實際瀏覽器互動（v1.0.12 + Fixture v1.4） | **178 / 178 PASS** |
-| Firefox 實際瀏覽器互動（v1.0.12 + Fixture v1.4） | **178 / 178 PASS** |
-| Userscript 實裝 / 圖示驗證 | **Firefox + Violentmonkey、Chromium 系 + Violentmonkey** |
+| Stable version | **v1.0.13** |
+| Regression Fixture | **v1.5 / 182 cases** |
+| Chromium 實際瀏覽器互動（v1.0.13 + Fixture v1.5） | **187 / 187 PASS** |
+| Firefox 實際瀏覽器互動（v1.0.13 + Fixture v1.5） | **187 / 187 PASS** |
+| Userscript 實裝 / 圖示驗證（歷史實測） | **Firefox + Violentmonkey、Chromium 系 + Violentmonkey** |
 
-> Fixture v1.4 包含 **176 個 testcase / 178 個預期 interaction**。它完整保留 v1.3 的 169 個既有 testcase 與 expected result，新增 7 個 Defanged URL override interaction 規格。普通雙擊仍對 Defanged URL fail closed；`Ctrl + Shift + 雙擊` 只解除 Defanged block，修復後重新走一般 HTTP(S)／安全驗證，且開啟模式與普通雙擊相同。v1.0.12 已在 Chromium 140 與 Firefox 141 完整通過 **178 / 178** 實際瀏覽器互動。
+> Fixture v1.5 包含 **182 個 testcase / 187 個預期 interaction**，完整保留 v1.4 的 176 個案例及 expected results，新增 6 個 BR 邊界案例（9 次互動）。正常換行分隔的網址各自辨識；隱藏／非正常文字流的 BR 不作為可信任邊界，真正跨 TextNode 的不完整網址仍維持封鎖。
 
-Fixture v1.4 已在 Chromium 140 與 Firefox 141 以 native mouse interaction 完整驗證；userscript 實裝與圖示顯示另已在 Firefox + Violentmonkey 與 Chromium 系瀏覽器 + Violentmonkey 確認。完整 v1.0.12 驗證證據請參閱 `tests/acceptance/v1.0.12.md`。
+Fixture v1.5 已在 Chromium 151 與 Firefox 153 以原生滑鼠互動完整通過 **187 / 187**；另完成安全性、效能與 parser 差異測試。本版測試使用瀏覽器注入 userscript，未重新執行歷史 Violentmonkey 安裝／圖示人工驗收。完整驗證請參閱 `tests/acceptance/v1.0.13.md`。
 
 後續只有在發現新的實際邊界、回歸風險或明確規格需求時才新增 testcase；**不以增加案例數本身為目標**。
 
-詳細版本變更請參閱 [CHANGELOG](./CHANGELOG.md) 與 [GitHub Releases](https://github.com/rucifa/plain-text-url-opener/releases)。完整測試證據請參閱 [Acceptance Reports](./tests/acceptance/)；也可以直接開啟 [公開 Regression Fixture v1.4](https://rucifa.github.io/plain-text-url-opener/?v=1.4)。
+詳細版本變更請參閱 [CHANGELOG](./CHANGELOG.md) 與 [GitHub Releases](https://github.com/rucifa/plain-text-url-opener/releases)。完整測試證據請參閱 [Acceptance Reports](./tests/acceptance/)；也可以直接開啟 [公開 Regression Fixture v1.5](https://rucifa.github.io/plain-text-url-opener/?v=1.5)。
 
 ---
 

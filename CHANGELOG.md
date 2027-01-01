@@ -6,6 +6,18 @@ Plain Text URL Opener 的重要發布變更皆記錄於此。
 
 Regression Fixture 有自己獨立的版本線，不應僅為了讓某個 userscript 版本通過測試而修改。
 
+## [1.0.13] - 2027-01-01
+
+### 修正
+- 修正 Mobile01 等網頁以 HTML BR 換行分隔純文字網址時，第一個網址可能無法懸停反白、雙擊開啟或 Alt + 雙擊完整選取的問題。
+- 正常、已渲染且在文字流內的 BR 成為有界 DOM split inspection 的停止邊界；不再錯誤串接下一行網址。隱藏／非正常文字流的 BR 不作為可信任邊界，真正跨 TextNode 的不完整網址仍維持 fail closed。
+- 不變更 URL parser、HTTP(S) 安全驗證、既有開啟模式或 Defanged URL 的 Ctrl + Shift 解鎖規則；不新增背景掃描、DOM 改寫或跨 TextNode 重建。
+
+### 驗證
+- Regression Fixture **v1.5 / 182 cases / 187 interactions**：新增 6 個 BR 邊界案例（9 次互動），原 176 個案例及 expected results 全數保留。
+- Chromium 151、Firefox 153：各 **187 / 187 PASS**（原生滑鼠互動）；另通過安全性、開啟模式、opener isolation、DOM 有界檢查與效能測試。
+- 每個瀏覽器 5,000 筆固定種子 parser 差異測試，與 v1.0.12 **0 差異**。
+
 ## [1.0.12] - 2026-09-28
 
 ### Defanged URL 明確解鎖

@@ -2,7 +2,7 @@
 // @name         Plain Text URL Opener
 // @name:zh-TW   純文字網址雙擊開啟器
 // @namespace    https://github.com/rucifa/plain-text-url-opener
-// @version      1.0.12
+// @version      1.0.13
 // @description  Double-click plain-text HTTP(S) URLs to open them. Lightweight, no DOM linkification, no full-page scanning, no settings required.
 // @description:zh-TW 雙擊開啟網頁中的純文字 HTTP(S) 網址。輕量、不改寫正文 DOM、不進行背景全頁掃描，也不需要設定介面。
 // @match        http://*/*
@@ -309,7 +309,7 @@
 
     const instance = {
         owner: 'Plain Text URL Opener',
-        version: '1.0.12',
+        version: '1.0.13',
         controller,
         cleanup
     };
@@ -1666,6 +1666,48 @@
     const DOM_SPLIT_CONTEXT_LIMIT = 256;
     const DOM_SPLIT_NODE_VISIT_LIMIT = 512;
 
+    /*
+     * A rendered, in-flow HTML BR is a hard text-token boundary. Do not
+     * trust hidden/out-of-flow BRs, special layout wrappers, or foreign
+     * elements named "br": they need not separate the visible text.
+     * The walker already bounds subtree depth by its node-visit budget.
+     */
+    function isRenderedBR(current, root) {
+        if (
+            current.nodeType !== Node.ELEMENT_NODE ||
+            current.localName !== 'br' ||
+            current.namespaceURI !== 'http://www.w3.org/1999/xhtml' ||
+            current.hasAttribute('hidden')
+        ) {
+            return false;
+        }
+
+        // The BR and any intervening sibling wrappers must stay inline
+        // and in flow. A finite depth cap keeps style reads bounded.
+        let element = current;
+
+        for (let depth = 0; depth < 16 && element; depth++) {
+            const style = getComputedStyle(element);
+
+            if (
+                style.display !== 'inline' ||
+                style.position === 'absolute' ||
+                style.position === 'fixed' ||
+                style.cssFloat !== 'none'
+            ) {
+                return false;
+            }
+
+            if (element === root) {
+                return current.getClientRects().length > 0;
+            }
+
+            element = element.parentElement;
+        }
+
+        return false;
+    }
+
     function appendBoundedText(
         root,
         state
@@ -1689,6 +1731,11 @@
             }
 
             state.visited++;
+
+            if (isRenderedBR(current, root)) {
+                state.boundary = true;
+                return;
+            }
 
             if (
                 current.nodeType === Node.TEXT_NODE
@@ -1717,7 +1764,8 @@
             limit,
             nodeLimit,
             visited: 0,
-            exhausted: false
+            exhausted: false,
+            boundary: false
         };
 
         let sibling = node.nextSibling;
@@ -1725,7 +1773,8 @@
         while (
             sibling &&
             state.text.length < limit &&
-            !state.exhausted
+            !state.exhausted &&
+            !state.boundary
         ) {
             appendBoundedText(
                 sibling,
@@ -2942,6 +2991,6 @@
     cleanupLegacyUI();
 
     log(
-        'Plain Text URL Opener v1.0.12 Stable loaded'
+        'Plain Text URL Opener v1.0.13 Stable loaded'
     );
 })();

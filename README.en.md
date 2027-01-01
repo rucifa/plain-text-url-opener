@@ -10,7 +10,7 @@
 
 Plain Text URL Opener is a lightweight **userscript**. Once installed, double-click a **plain-text URL** on a webpage to open it. The script does not rewrite the whole page into links or continuously scan the page in the background.
 
-> 🧪 **Want to see how it works first?** [Open public test page v1.4 (176 fixed cases)](https://rucifa.github.io/plain-text-url-opener/?v=1.4)
+> 🧪 **Want to see how it works first?** [Open public test page v1.5 (182 fixed cases)](https://rucifa.github.io/plain-text-url-opener/?v=1.5)
 
 ---
 
@@ -99,7 +99,7 @@ Plain Text URL Opener solves a simple problem: some webpages, forums, documents,
 - Common punctuation and bracket boundaries
 - Some missing-leading-`h` forms such as `ttp://` / `ttps://`
 - Defanged URL detection with fail-closed ordinary double-click and explicit `Ctrl + Shift + double-click` unlock + revalidation
-- Multiple URLs inside one TextNode
+- Multiple URLs inside one TextNode; separate complete URLs divided by normal HTML BR line breaks
 
 ### ⛔ Intentionally unsupported / conservative
 
@@ -145,23 +145,23 @@ This project's design and testing approach were informed by the public documenta
 
 ## Version and validation
 
-Current Stable runtime: **Plain Text URL Opener v1.0.12**; latest Regression Fixture: **v1.4**.
+Current Stable runtime: **Plain Text URL Opener v1.0.13**; latest Regression Fixture: **v1.5**.
 
 | Item | Status |
 |---|---|
-| Stable version | **v1.0.12** |
-| Regression Fixture | **v1.4 / 176 cases** |
-| Chromium real-browser interaction (v1.0.12 + Fixture v1.4) | **178 / 178 PASS** |
-| Firefox real-browser interaction (v1.0.12 + Fixture v1.4) | **178 / 178 PASS** |
-| Userscript installation / icon rendering | **Firefox + Violentmonkey, Chromium family + Violentmonkey** |
+| Stable version | **v1.0.13** |
+| Regression Fixture | **v1.5 / 182 cases** |
+| Chromium real-browser interaction (v1.0.13 + Fixture v1.5) | **187 / 187 PASS** |
+| Firefox real-browser interaction (v1.0.13 + Fixture v1.5) | **187 / 187 PASS** |
+| Userscript installation / icon rendering (historical manual validation) | **Firefox + Violentmonkey, Chromium family + Violentmonkey** |
 
-> Fixture v1.4 contains **176 testcases / 178 expected interactions**. It preserves all 169 Fixture v1.3 testcases and expected results unchanged and adds seven Defanged URL override interaction specifications. Ordinary double-click remains fail closed for Defanged URLs; `Ctrl + Shift + double-click` lifts only the Defanged block, reruns normal HTTP(S) / safety validation, and uses the same open mode as ordinary double-click. v1.0.12 passes the complete **178 / 178** real-browser interaction suite on both Chromium 140 and Firefox 141.
+> Fixture v1.5 contains **182 testcases / 187 expected interactions**, preserves all 176 Fixture v1.4 cases and expected results, and adds six BR-boundary cases (nine interactions). Complete URLs separated by normal line breaks are detected independently; hidden or out-of-flow BRs are not trusted as boundaries, and incomplete cross-TextNode URLs remain blocked.
 
-Fixture v1.4 was fully validated with native mouse interaction on Chromium 140 and Firefox 141. Userscript installation and icon rendering were separately confirmed on Firefox + Violentmonkey and Chromium-family browsers + Violentmonkey. See `tests/acceptance/v1.0.12.md` for the complete v1.0.12 validation evidence.
+Fixture v1.5 passed all **187 / 187** native-mouse interactions on Chromium 151 and Firefox 153, together with security, performance and parser differential tests. This release was tested by injecting the userscript into the browsers; the historical manual Violentmonkey installation and icon checks were not repeated. See `tests/acceptance/v1.0.13.md` for the full evidence.
 
 Future testcases are added only when a new real-world boundary, regression risk, or explicit specification need is identified; **the project does not increase Fixture size merely to increase the case count**.
 
-For detailed release history, see the [CHANGELOG](./CHANGELOG.en.md) and [GitHub Releases](https://github.com/rucifa/plain-text-url-opener/releases). For complete validation evidence, see the [Acceptance Reports](./tests/acceptance/), or open the [public Regression Fixture v1.4](https://rucifa.github.io/plain-text-url-opener/?v=1.4).
+For detailed release history, see the [CHANGELOG](./CHANGELOG.en.md) and [GitHub Releases](https://github.com/rucifa/plain-text-url-opener/releases). For complete validation evidence, see the [Acceptance Reports](./tests/acceptance/), or open the [public Regression Fixture v1.5](https://rucifa.github.io/plain-text-url-opener/?v=1.5).
 
 ---
 
